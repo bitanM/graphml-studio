@@ -19,6 +19,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import torch
+import torch_geometric
+CACHE_SCHEMA_VERSION = "v1.1" # Increment this if preprocessing logic changes
 import numpy as np
 import pandas as pd
 import os
@@ -555,7 +557,7 @@ def user_train():
 
         # Cache key depends on graph + mode + hyperparams
         gh = graph_hash(nodes_list, edges_list)
-        cache_id = f"{gh}_{mode}_{hidden}_{nc_epochs}_{lp_epochs}_{train_tag}_{val_tag}"
+        cache_id = f"{gh}_{mode}_{hidden}_{nc_epochs}_{lp_epochs}_{train_tag}_{val_tag}_schema{CACHE_SCHEMA_VERSION}_pt{torch.__version__}_pyg{torch_geometric.__version__}"
         paths = cache_paths(cache_id)
         meta = load_cache_meta(paths['meta'])
 
