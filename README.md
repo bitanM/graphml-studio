@@ -55,6 +55,8 @@ python app.py
 3.  **Train:** Click **"Train GNN"** to trigger the GraphSAGE pipeline. Training on 5,000 nodes typically takes **10–15 minutes** on a CPU.
 4.  **Inference:** Query the trained model for existing nodes or use the **Inductive Inference** panel to predict classes for new nodes.
 
+- **Scalability & Sampling:** For interactive browser performance, graphs exceeding 5,000 nodes or 15,000 edges are automatically sampled. The system retains the top 5,000 nodes by degree and their connecting edges. A warning is displayed in the UI when sampling occurs. Centrality metrics (Betweenness, Eigenvector) are skipped for graphs exceeding 1,500 nodes to prevent browser timeouts.
+
 ## 📊 Research Use
 
 GraphML Studio is currently being used as part of an ongoing research
