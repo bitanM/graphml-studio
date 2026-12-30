@@ -80,6 +80,14 @@ at this stage.
 | **Web Server** | Node.js / Express | 5.2.1 |
 | **GNN Backend** | Python / Flask | 3.0.3 |
 
+### 📝 Data Validation & Edge Cases
+To ensure consistent and predictable behavior, GraphML Studio automatically applies the following rules to uploaded CSV edge lists:
+- **Missing Values:** Rows with empty or missing source/target nodes are silently skipped.
+- **Self-Loops:** Edges where the source and target are the same node are ignored.
+- **Duplicate Edges:** Only the first occurrence of an edge between two nodes is retained; subsequent duplicates are ignored.
+- **Directedness:** All graphs are treated as **undirected**. If a CSV contains both `A,B` and `B,A`, they are merged into a single undirected edge.
+- **Weights:** If a third column is present, it is parsed as a float weight. If missing or unparseable, a default weight of `1.0` is assigned.
+
 ## ⚖️ License
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the `LICENSE.txt` file for the full license text.
